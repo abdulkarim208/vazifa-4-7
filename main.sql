@@ -1,5 +1,4 @@
 
-
 SHOW DATABASES;
 
 CREATE DATABASE kutubxona;
@@ -12,18 +11,18 @@ SHOW DATABASES;
 CREATE TABLE books(
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(100),
-    author VARCHAR(50),
+    author_id INT,
     year INT,
     category VARCHAR(30)
 );
 
-INSERT INTO books (title, author, year, category)
+INSERT INTO books (title, author_id, year, category)
 VALUES
-('Otkan kunlar', 'Abdulla Qodiriy', 1925, 'Roman'),
-('Mehrobdan chayon', 'Abdulla Qodiriy', 1929, 'Roman'),
-('Sariq devni minib', 'Xudoyberdi Toxtaboyev', 1968, 'Sarguzasht'),
-('Shum bola', 'Gafur Gulom', 1936, 'Qissa'),
-('Ikki eshik orasi', 'Otkir Hoshimov', 1986, 'Roman');
+('Otkan kunlar', 1, 1925, 'Roman'),
+('Mehrobdan chayon', 1, 1929, 'Roman'),
+('Sariq devni minib', 2, 1968, 'Sarguzasht'),
+('Shum bola', 3, 1936, 'Qissa'),
+('Ikki eshik orasi', 4, 1986, 'Roman');
 
 SELECT * FROM books;
 
@@ -57,4 +56,4 @@ VALUES
 SELECT books.title, authors.author_name
 FROM books
 JOIN authors
-ON books.author = authors.author_name;
+ON books.author_id = authors.id;
